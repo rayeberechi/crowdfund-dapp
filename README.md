@@ -97,4 +97,3 @@ Team
 ● Smart Contract: Defi Nurse
 ● Frontend: Jemmy & Faithy
 ● Documentation: Jumoke
- 
