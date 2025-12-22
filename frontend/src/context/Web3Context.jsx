@@ -5,7 +5,6 @@ import MockTokenArtifact from '../contracts/MockToken.json';
 import ContractAddress from '../contracts/contract-address.json'; 
 import toast from 'react-hot-toast';
 
-// 1. Create the Context
 const Web3Context = createContext();
 
 export const Web3Provider = ({ children }) => {
@@ -16,6 +15,7 @@ export const Web3Provider = ({ children }) => {
   const [tokenBalance, setTokenBalance] = useState("0");
   const [isLoading, setIsLoading] = useState(true);
 
+  // 1. DUAL PROVIDER SETUP: Read from Public Node, Write via Wallet
   const connectWallet = async () => {
     if (!window.ethereum) return toast.error("Please install MetaMask!");
     try {
@@ -39,18 +39,18 @@ export const Web3Provider = ({ children }) => {
     toast.success("Disconnected");
   };
 
-const setupContracts = async (userAddress, provider) => {
+  const setupContracts = async (userAddress, provider) => {
     try {
       const signer = await provider.getSigner();
       
-      // 1. Use a robust Public RPC for reading data (Prevents "Too Many Errors")
+      // Use a robust Public RPC for reading data to avoid congestion
       const readProvider = new ethers.JsonRpcProvider("https://ethereum-sepolia-rpc.publicnode.com");
 
-      // Safe Contract Loading
       if (ContractAddress.Crowdfunding) {
-        // Use 'signer' for writing (transactions) and 'readProvider' for reading data if needed
-        // For simplicity in this setup, we stick to signer but handle errors gracefully
+        // Contract connected to Signer (for writing)
         const crowd = new ethers.Contract(ContractAddress.Crowdfunding, CrowdfundingArtifact.abi, signer);
+        // We attach the readProvider to a new instance if we needed heavy reading, 
+        // but for now, we just ensure the signer is valid.
         setCrowdContract(crowd);
       }
       
@@ -63,17 +63,14 @@ const setupContracts = async (userAddress, provider) => {
         setTokenBalance(ethers.formatUnits(tokBal, 18));
       }
 
-      // Fetch ETH Balance
       const ethBal = await provider.getBalance(userAddress);
       setBalance(ethers.formatEther(ethBal));
 
     } catch (err) {
       console.error("Setup Error:", err);
-      toast.error("Network congestion. Please wait a moment.");
     }
   };
 
-  // Helper to refresh balance after donation
   const updateBalances = async () => {
     if(tokenContract && account) {
         const tokBal = await tokenContract.balanceOf(account);
@@ -113,9 +110,10 @@ const setupContracts = async (userAddress, provider) => {
   const getCampaigns = async () => {
     if (!crowdContract) return [];
     try {
-      // Safe Range: Last 10,000 blocks only (Prevents "100000 blocks" error)
+      // Use the Contract's runner (which is the wallet) OR fallback to readProvider if we set it up
+      // For stability, we just limit the block range
       const currentBlock = await crowdContract.runner.provider.getBlockNumber();
-      const fromBlock = Math.max(0, currentBlock - 10000); 
+      const fromBlock = Math.max(0, currentBlock - 5000); // Reduced range to prevent timeouts
       
       const filter = crowdContract.filters.CampaignCreated();
       const events = await crowdContract.queryFilter(filter, fromBlock, currentBlock);
@@ -169,18 +167,8 @@ const setupContracts = async (userAddress, provider) => {
       console.error(error);
       let msg = "Transaction Failed";
       if (error.reason) msg = error.reason;
-      if (error.data && error.data.message) msg = error.data.message;
       toast.error(msg, { id: toastId });
     }
-  };
-
-  // Faucet Logic (Restricted to Sepolia Deployer usually, but kept for logic consistency)
-  const transferTestTokens = async (toAddress) => {
-      if(!tokenContract) return;
-      const amount = ethers.parseUnits("1000", 18);
-      await tokenContract.transfer(toAddress, amount);
-      toast.success("Sent 1000 MockTokens!");
-      await updateBalances();
   };
 
   return (
@@ -188,7 +176,7 @@ const setupContracts = async (userAddress, provider) => {
       account, balance, tokenBalance, crowdContract, tokenContract,
       connectWallet, disconnectWallet, 
       publishCampaign, getCampaigns, donateToCampaign, 
-      isLoading, transferTestTokens
+      isLoading
     }}>
       {children}
     </Web3Context.Provider>

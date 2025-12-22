@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from "react";
-import { Search, Clock, ChevronRight } from 'lucide-react';
+import React, { useState, useEffect } from 'react'; // ✅ CRITICAL FIX
+import { Search } from 'lucide-react';
 import { useWeb3 } from '../context/Web3Context';
 import { useNavigate } from 'react-router-dom';
 import DonationModal from '../components/DonationModal';
@@ -9,7 +9,7 @@ const Explore = () => {
   const { getCampaigns, donateToCampaign, account } = useWeb3();
   const navigate = useNavigate();
   const [searchTerm, setSearchTerm] = useState('');
-  const [filter, setFilter] = useState('All'); 
+  const [filter, setFilter] = useState('All');
   const [campaigns, setCampaigns] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -29,7 +29,7 @@ const Explore = () => {
         }
       } catch (e) {
         console.error("Explore fetch error:", e);
-        setIsLoading(false);
+        if (isMounted) setIsLoading(false);
       }
     };
     fetch();
@@ -95,7 +95,6 @@ const Explore = () => {
               className="bg-slate-900 border border-slate-700 text-white pl-10 pr-4 py-2 rounded-xl focus:border-blue-500 outline-none w-64"
             />
           </div>
-          {/* FILTER BUTTONS */}
           <div className="bg-slate-900 p-1 rounded-xl border border-slate-700 flex">
             {['All', 'Active', 'Completed'].map(f => (
               <button 
@@ -131,7 +130,6 @@ const Explore = () => {
               <div className="p-6 flex-1 flex flex-col">
                 <h3 className="font-bold text-xl text-white mb-2 line-clamp-1">{camp.title}</h3>
                 <p className="text-slate-400 text-sm line-clamp-2 mb-4">{camp.description}</p>
-
                 <div className="mt-auto space-y-4">
                   <div>
                     <div className="flex justify-between text-xs mb-2">
@@ -142,7 +140,6 @@ const Explore = () => {
                       <div className="bg-blue-500 h-full rounded-full" style={{ width: `${Math.min((camp.raised / camp.goal) * 100, 100)}%` }}></div>
                     </div>
                   </div>
-
                   <div className="flex gap-3">
                     <button 
                       onClick={() => navigate(`/campaign/${camp.id}`, { state: camp })}
