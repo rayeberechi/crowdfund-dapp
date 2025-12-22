@@ -1,49 +1,43 @@
-import { Routes, Route, useLocation, Navigate } from 'react-router-dom';
+import { Routes, Route, useLocation, Navigate, Outlet } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
-import { Layout } from './components/Sidebar'; 
+import Sidebar from './components/Sidebar';
 import { useWeb3 } from './context/Web3Context';
 import Home from './pages/Home';
 import Dashboard from './pages/Dashboard';
-import Explore from './pages/Explore';
 import CreateCampaign from './pages/CreateCampaign';
 import CampaignDetails from './pages/CampaignDetails';
+import Explore from './pages/Explore';
 import MyDonations from './pages/MyDonations';
 
-// Security Guard Component
-const ProtectedRoute = ({ children }) => {
-  const { account, isLoading } = useWeb3();
-  if (isLoading) return <div className="min-h-screen bg-slate-950 text-white flex items-center justify-center">Loading...</div>;
-  if (!account) return <Navigate to="/" replace />;
-  return children;
+const Layout = () => {
+  return (
+    <div className="flex min-h-screen bg-[#020617]">
+      <Sidebar />
+      <div className="flex-1 md:ml-64 p-4">
+        <Outlet /> {/* This renders the current page (Dashboard, Explore, etc) */}
+      </div>
+    </div>
+  );
 };
 
-function App() {
-  const location = useLocation();
-  const isHomePage = location.pathname === '/';
+export default function App() {
+  const { account } = useWeb3();
   
   return (
     <>
-      <Toaster position="top-center" toastOptions={{
-        style: { background: '#1e293b', color: '#fff' },
-      }}/>
-
-      {isHomePage ? (
-        <Routes>
-          <Route path="/" element={<Home />} />
-        </Routes>
-      ) : (
-        <Layout>
-          <Routes>
-            <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
-            <Route path="/explore" element={<ProtectedRoute><Explore /></ProtectedRoute>} />
-            <Route path="/create" element={<ProtectedRoute><CreateCampaign /></ProtectedRoute>} />
-            <Route path="/donations" element={<ProtectedRoute><MyDonations /></ProtectedRoute>} />
-            <Route path="/campaign/:id" element={<ProtectedRoute><CampaignDetails /></ProtectedRoute>} />
-          </Routes>
-        </Layout>
-      )}
+      <Toaster position="top-right" />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        
+        {/* Protected Routes wrapped in Layout */}
+        <Route element={<Layout />}> 
+          <Route path="/dashboard" element={account ? <Dashboard /> : <Navigate to="/" />} />
+          <Route path="/create" element={account ? <CreateCampaign /> : <Navigate to="/" />} />
+          <Route path="/campaign/:id" element={<CampaignDetails />} />
+          <Route path="/explore" element={<Explore />} />
+          <Route path="/donations" element={account ? <MyDonations /> : <Navigate to="/" />} />
+        </Route>
+      </Routes>
     </>
   );
 }
-
-export default App;
