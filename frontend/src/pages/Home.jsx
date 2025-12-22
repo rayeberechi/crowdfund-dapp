@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect} from "react";
 import { useNavigate } from "react-router-dom";
 import { useWeb3 } from "../context/Web3Context";
 import { Wallet, CheckCircle } from "lucide-react";

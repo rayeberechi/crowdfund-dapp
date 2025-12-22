@@ -39,11 +39,17 @@ export const Web3Provider = ({ children }) => {
     toast.success("Disconnected");
   };
 
-  const setupContracts = async (userAddress, provider) => {
+const setupContracts = async (userAddress, provider) => {
     try {
       const signer = await provider.getSigner();
+      
+      // 1. Use a robust Public RPC for reading data (Prevents "Too Many Errors")
+      const readProvider = new ethers.JsonRpcProvider("https://ethereum-sepolia-rpc.publicnode.com");
+
       // Safe Contract Loading
       if (ContractAddress.Crowdfunding) {
+        // Use 'signer' for writing (transactions) and 'readProvider' for reading data if needed
+        // For simplicity in this setup, we stick to signer but handle errors gracefully
         const crowd = new ethers.Contract(ContractAddress.Crowdfunding, CrowdfundingArtifact.abi, signer);
         setCrowdContract(crowd);
       }
@@ -63,6 +69,7 @@ export const Web3Provider = ({ children }) => {
 
     } catch (err) {
       console.error("Setup Error:", err);
+      toast.error("Network congestion. Please wait a moment.");
     }
   };
 
