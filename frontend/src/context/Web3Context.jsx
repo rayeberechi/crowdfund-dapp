@@ -1,9 +1,11 @@
+import React, { createContext, useContext, useState, useEffect } from 'react';
 import { ethers } from 'ethers';
 import CrowdfundingArtifact from '../contracts/Crowdfunding.json';
 import MockTokenArtifact from '../contracts/MockToken.json';
 import ContractAddress from '../contracts/contract-address.json'; 
 import toast from 'react-hot-toast';
 
+// 1. Create the Context
 const Web3Context = createContext();
 
 export const Web3Provider = ({ children }) => {
@@ -40,18 +42,24 @@ export const Web3Provider = ({ children }) => {
   const setupContracts = async (userAddress, provider) => {
     try {
       const signer = await provider.getSigner();
-      const crowd = new ethers.Contract(ContractAddress.Crowdfunding, CrowdfundingArtifact.abi, signer);
-      setCrowdContract(crowd);
+      // Safe Contract Loading
+      if (ContractAddress.Crowdfunding) {
+        const crowd = new ethers.Contract(ContractAddress.Crowdfunding, CrowdfundingArtifact.abi, signer);
+        setCrowdContract(crowd);
+      }
+      
+      if (ContractAddress.MockToken) {
+        const token = new ethers.Contract(ContractAddress.MockToken, MockTokenArtifact.abi, signer);
+        setTokenContract(token);
+        
+        // Fetch Token Balance
+        const tokBal = await token.balanceOf(userAddress);
+        setTokenBalance(ethers.formatUnits(tokBal, 18));
+      }
 
-      const token = new ethers.Contract(ContractAddress.MockToken, MockTokenArtifact.abi, signer);
-      setTokenContract(token);
-
-      // Initial Balance Fetch
+      // Fetch ETH Balance
       const ethBal = await provider.getBalance(userAddress);
       setBalance(ethers.formatEther(ethBal));
-      
-      const tokBal = await token.balanceOf(userAddress);
-      setTokenBalance(ethers.formatUnits(tokBal, 18));
 
     } catch (err) {
       console.error("Setup Error:", err);
@@ -98,8 +106,10 @@ export const Web3Provider = ({ children }) => {
   const getCampaigns = async () => {
     if (!crowdContract) return [];
     try {
+      // Safe Range: Last 10,000 blocks only (Prevents "100000 blocks" error)
       const currentBlock = await crowdContract.runner.provider.getBlockNumber();
       const fromBlock = Math.max(0, currentBlock - 10000); 
+      
       const filter = crowdContract.filters.CampaignCreated();
       const events = await crowdContract.queryFilter(filter, fromBlock, currentBlock);
 
@@ -146,9 +156,7 @@ export const Web3Provider = ({ children }) => {
       const tx = await crowdContract.contribute(id, amountWei);
       await tx.wait();
       
-      // Update Balance Immediately
       await updateBalances(); 
-      
       toast.success("Donation Successful!", { id: toastId });
     } catch (error) {
       console.error(error);
@@ -159,6 +167,7 @@ export const Web3Provider = ({ children }) => {
     }
   };
 
+  // Faucet Logic (Restricted to Sepolia Deployer usually, but kept for logic consistency)
   const transferTestTokens = async (toAddress) => {
       if(!tokenContract) return;
       const amount = ethers.parseUnits("1000", 18);
@@ -169,7 +178,7 @@ export const Web3Provider = ({ children }) => {
 
   return (
     <Web3Context.Provider value={{ 
-      account, balance, tokenBalance, crowdContract, // Export contract for Dashboard
+      account, balance, tokenBalance, crowdContract, tokenContract,
       connectWallet, disconnectWallet, 
       publishCampaign, getCampaigns, donateToCampaign, 
       isLoading, transferTestTokens
