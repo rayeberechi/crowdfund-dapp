@@ -1,3 +1,4 @@
+import React, { useState, useEffect } from "react";
 import { useWeb3 } from '../context/Web3Context';
 import { Activity, Wallet, Copy, Check, RefreshCw, ChevronUp, ChevronDown, PlusCircle, Heart } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';

@@ -1,3 +1,4 @@
+import React, { useState, useEffect } from "react";
 import { useState } from 'react';
 import { useWeb3 } from '../context/Web3Context';
 import { useNavigate } from 'react-router-dom';

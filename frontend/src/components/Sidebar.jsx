@@ -1,3 +1,4 @@
+import React, { useState, useEffect } from "react";
 import { LayoutDashboard, Compass, PlusCircle, History, LogOut } from 'lucide-react';
 import { useWeb3 } from '../context/Web3Context';
 import { useNavigate, useLocation } from 'react-router-dom';

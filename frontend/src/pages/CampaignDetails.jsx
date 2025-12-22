@@ -1,3 +1,4 @@
+import React, { useState, useEffect } from "react";
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useWeb3 } from '../context/Web3Context';
 import { Clock, Users, ArrowLeft, ShieldCheck, Wallet } from 'lucide-react';
