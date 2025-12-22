@@ -19,7 +19,6 @@ const Sidebar = () => {
 
   return (
     <>
-      {/* Mobile Toggle */}
       <button 
         onClick={() => setIsOpen(!isOpen)}
         className="fixed top-4 left-4 z-50 p-2 bg-slate-800 rounded-lg md:hidden text-white"
@@ -27,17 +26,13 @@ const Sidebar = () => {
         {isOpen ? <X size={24} /> : <Menu size={24} />}
       </button>
 
-      {/* Sidebar Container */}
       <div className={`fixed inset-y-0 left-0 z-40 w-64 bg-slate-900 border-r border-slate-800 transform transition-transform duration-300 ease-in-out md:translate-x-0 ${isOpen ? 'translate-x-0' : '-translate-x-full'}`}>
         <div className="flex flex-col h-full p-4">
-          
-          {/* Logo */}
           <div className="flex items-center gap-3 px-4 mb-8 mt-2">
             <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center font-bold text-white">F</div>
             <h1 className="text-xl font-bold text-white">FunditWID</h1>
           </div>
 
-          {/* Navigation */}
           <nav className="space-y-2 flex-1">
             {navItems.map((item) => (
               <Link
@@ -56,7 +51,6 @@ const Sidebar = () => {
             ))}
           </nav>
 
-          {/* Disconnect Button */}
           <button 
             onClick={disconnectWallet}
             className="flex items-center gap-3 px-4 py-3 text-red-400 hover:bg-red-500/10 rounded-xl transition-all mt-auto"
@@ -67,7 +61,6 @@ const Sidebar = () => {
         </div>
       </div>
 
-      {/* Overlay for mobile */}
       {isOpen && (
         <div 
           onClick={() => setIsOpen(false)}

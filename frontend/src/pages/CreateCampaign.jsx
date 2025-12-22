@@ -1,4 +1,3 @@
-import React, { useState, useEffect } from "react";
 import { useState } from 'react';
 import { useWeb3 } from '../context/Web3Context';
 import { useNavigate } from 'react-router-dom';
@@ -124,6 +123,7 @@ export default function CreateCampaign() {
 
         {/* Duration Slider */}
         <div>
+           {/* FIX IS HERE: Removed 'block', kept 'flex' */}
            <label htmlFor="duration" className="mb-3 text-sm text-gray-300 flex justify-between w-full">
              <span>Duration</span>
              <span className="text-blue-400 font-bold">{form.duration} Days</span>
