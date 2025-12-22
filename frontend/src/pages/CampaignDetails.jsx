@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react'; 
 import { useLocation, useParams, useNavigate } from 'react-router-dom';
 import { Clock, Users, Target, ArrowLeft, Share2, ShieldCheck } from 'lucide-react';
 import { useWeb3 } from '../context/Web3Context';
@@ -7,18 +7,16 @@ import toast from 'react-hot-toast';
 
 export default function CampaignDetails() {
   const { id } = useParams();
-  const { state } = useLocation(); // Data passed from dashboard/explore
+  const { state } = useLocation(); 
   const navigate = useNavigate();
   const { donateToCampaign, account } = useWeb3();
 
-  // If accessed directly via URL, state might be null, so we handle that
   const [campaign, setCampaign] = useState(state || null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isDonating, setIsDonating] = useState(false);
 
   useEffect(() => {
     if (!campaign) {
-      // Logic to fetch single campaign if direct link (Optional enhancement)
       navigate('/explore');
     }
   }, [campaign, navigate]);
@@ -34,13 +32,18 @@ export default function CampaignDetails() {
       await donateToCampaign(campaign.id, amount);
       toast.success("Donation Successful!", { id: toastId });
       setIsModalOpen(false);
-      // Optional: Refresh data here
     } catch (error) {
         console.error(error);
         const msg = error.reason || error.message || "Failed";
         toast.error(msg, { id: toastId });
     }
     setIsDonating(false);
+  };
+
+  // Share Logic
+  const handleShare = () => {
+    navigator.clipboard.writeText(window.location.href);
+    toast.success("Campaign Link Copied!");
   };
 
   const progress = Math.min((parseFloat(campaign.raised) / parseFloat(campaign.goal)) * 100, 100);
@@ -56,7 +59,6 @@ export default function CampaignDetails() {
         isLoading={isDonating}
       />
 
-      {/* Header Nav */}
       <button 
         onClick={() => navigate(-1)} 
         className="flex items-center gap-2 text-slate-400 hover:text-white mb-6 transition"
@@ -66,7 +68,6 @@ export default function CampaignDetails() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         
-        {/* Left Column: Image & Info */}
         <div className="lg:col-span-2 space-y-8">
           <div className="relative aspect-video rounded-3xl overflow-hidden bg-slate-800 border border-slate-700 shadow-2xl">
             <img 
@@ -96,11 +97,9 @@ export default function CampaignDetails() {
           </div>
         </div>
 
-        {/* Right Column: Donation Card */}
         <div className="lg:col-span-1">
           <div className="bg-[#111827] border border-slate-700 rounded-3xl p-6 sticky top-6 shadow-2xl">
             
-            {/* Progress Bar */}
             <div className="mb-6 space-y-2">
               <div className="flex justify-between items-baseline">
                 <span className="text-3xl font-bold text-white">{campaign.raised} <span className="text-lg text-slate-500">USDC</span></span>
@@ -112,7 +111,6 @@ export default function CampaignDetails() {
               <p className="text-right text-xs text-blue-400 font-bold">{progress.toFixed(1)}% Funded</p>
             </div>
 
-            {/* Stats Grid */}
             <div className="grid grid-cols-2 gap-4 mb-8">
               <div className="bg-slate-800/50 p-4 rounded-xl border border-slate-700">
                 <Users className="text-slate-400 mb-2" size={20} />
@@ -126,7 +124,6 @@ export default function CampaignDetails() {
               </div>
             </div>
 
-            {/* Actions */}
             <div className="space-y-3">
               <button 
                 onClick={() => setIsModalOpen(true)}
@@ -134,7 +131,12 @@ export default function CampaignDetails() {
               >
                 Back this Project
               </button>
-              <button className="w-full bg-slate-800 hover:bg-slate-700 text-slate-300 py-3 rounded-xl font-medium transition-all flex items-center justify-center gap-2">
+              
+              {/* ✅ UPDATED SHARE BUTTON */}
+              <button 
+                onClick={handleShare}
+                className="w-full bg-slate-800 hover:bg-slate-700 text-slate-300 py-3 rounded-xl font-medium transition-all flex items-center justify-center gap-2"
+              >
                 <Share2 size={18} /> Share Campaign
               </button>
             </div>
