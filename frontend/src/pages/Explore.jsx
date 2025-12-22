@@ -8,7 +8,7 @@ const Explore = () => {
   const { getCampaigns, donateToCampaign, account } = useWeb3();
   const navigate = useNavigate();
   const [searchTerm, setSearchTerm] = useState('');
-  const [filter, setFilter] = useState('All');
+  const [filter, setFilter] = useState('All'); 
   const [campaigns, setCampaigns] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
 

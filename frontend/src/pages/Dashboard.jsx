@@ -13,7 +13,7 @@ const Dashboard = () => {
   
   // Copy States
   const [copied, setCopied] = useState(false); // For Address
-  const [copiedTx, setCopiedTx] = useState(null); // For Transaction Hash (stores the hash string)
+  const [copiedTx, setCopiedTx] = useState(null); // For Transaction Hash
   
   const [prices, setPrices] = useState({ usd: 1, ngn: 1650 });
   const [loadingPrices, setLoadingPrices] = useState(true);
@@ -96,9 +96,9 @@ const Dashboard = () => {
   // New Logic for TX Copy
   const handleTxClick = (hash) => {
     navigator.clipboard.writeText(hash);
-    setCopiedTx(hash); // Set the specific hash as copied
+    setCopiedTx(hash); 
     toast.success("Tx Hash Copied!");
-    setTimeout(() => setCopiedTx(null), 2000); // Reset after 2s
+    setTimeout(() => setCopiedTx(null), 2000); 
   };
 
   const shortAddress = account 
@@ -238,6 +238,7 @@ const Dashboard = () => {
                 </div>
                 
                 <div className="text-right">
+                   {/* DYNAMIC BUTTON: Shows Check if this specific item is copied */}
                    <button 
                     onClick={(e) => {
                       e.stopPropagation();

@@ -60,16 +60,18 @@ export default function CreateCampaign() {
         {/* Title & Goal */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
-            <label className="block mb-2 text-sm text-gray-300">Campaign Title *</label>
+            <label htmlFor="title" className="block mb-2 text-sm text-gray-300">Campaign Title *</label>
             <input 
+              id="title"
               type="text" placeholder="Enter title" value={form.title}
               className="w-full rounded-xl bg-[#020617] border border-white/10 px-4 py-3 focus:border-blue-500 outline-none transition"
               onChange={(e) => handleFormFieldChange('title', e)}
             />
           </div>
           <div>
-            <label className="block mb-2 text-sm text-gray-300">Funding Goal (USDC) *</label>
+            <label htmlFor="goal" className="block mb-2 text-sm text-gray-300">Funding Goal (USDC) *</label>
             <input 
+              id="goal"
               type="number" placeholder="e.g. 500" value={form.goal}
               className="w-full rounded-xl bg-[#020617] border border-white/10 px-4 py-3 focus:border-blue-500 outline-none transition"
               onChange={(e) => handleFormFieldChange('goal', e)}
@@ -79,8 +81,9 @@ export default function CreateCampaign() {
 
         {/* Category */}
         <div>
-          <label className="block mb-2 text-sm text-gray-300">Category</label>
+          <label htmlFor="category" className="block mb-2 text-sm text-gray-300">Category</label>
           <select 
+            id="category"
             className="w-full rounded-xl bg-[#020617] border border-white/10 px-4 py-3 focus:border-blue-500 outline-none transition"
             onChange={(e) => handleFormFieldChange('category', e)}
             value={form.category}
@@ -95,8 +98,9 @@ export default function CreateCampaign() {
 
         {/* Description */}
         <div>
-            <label className="block mb-2 text-sm text-gray-300">Description *</label>
+            <label htmlFor="description" className="block mb-2 text-sm text-gray-300">Description *</label>
             <textarea 
+              id="description"
               rows="5" placeholder="Describe your project..." value={form.description}
               className="w-full rounded-xl bg-[#020617] border border-white/10 px-4 py-3 focus:border-blue-500 outline-none transition resize-none"
               onChange={(e) => handleFormFieldChange('description', e)}
@@ -105,8 +109,9 @@ export default function CreateCampaign() {
 
         {/* Image URL (Optional) */}
         <div>
-            <label className="block mb-2 text-sm text-gray-300">Image URL (Optional)</label>
+            <label htmlFor="image" className="block mb-2 text-sm text-gray-300">Image URL (Optional)</label>
             <input 
+              id="image"
               type="text" placeholder="https://..." value={form.image}
               className="w-full rounded-xl bg-[#020617] border border-white/10 px-4 py-3 focus:border-blue-500 outline-none transition"
               onChange={(e) => handleFormFieldChange('image', e)}
@@ -118,11 +123,12 @@ export default function CreateCampaign() {
 
         {/* Duration Slider */}
         <div>
-           <label className="mb-3 text-sm text-gray-300 flex justify-between">
+           <label htmlFor="duration" className="mb-3 text-sm text-gray-300 flex justify-between w-full">
              <span>Duration</span>
              <span className="text-blue-400 font-bold">{form.duration} Days</span>
            </label>
            <input 
+             id="duration"
              type="range" min="7" max="90" defaultValue={form.duration}
              className="w-full accent-blue-600 cursor-pointer"
              onChange={(e) => handleFormFieldChange('duration', e)}
