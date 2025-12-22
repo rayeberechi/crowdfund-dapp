@@ -1,99 +1,100 @@
-FundWithWID – Blockchain Crowdfunding Platform
- 
-FundWithWID is a decentralized fundraising platform designed for community-driven projects. Users can easily create campaigns, set funding goals, and receive contributions in ERC20 tokens. Funds are released to the creator only when the goal is met, and if the campaign falls short, contributors are able to withdraw their tokens with no middleman involved.
- 
-Overview & Problem Solving
-The goal of FundWithWID is to make crowdfunding more transparent, secure, and fair by moving the entire process onto the blockchain. Using smart contracts, the platform handles:
+# FunditWID - Decentralized Crowdfunding Platform
 
-● Campaign creation
-● Tracking contributions
-● Verifying funding goals and deadlines
-● Releasing funds only when goals are met
-● Returning tokens to contributors if a campaign fails
-●
-All of this happens automatically, without any middleman.
+FunditWID is a blockchain-based crowdfunding application that allows users to create campaigns, donate using **ERC20 Stablecoins (USDC)**, and track their contributions transparently. Built for the Web3 community to ensure secure, uncapped, and transparent fundraising.
 
-Our Solution
-FundWithWID provides a decentralized crowdfunding system where:
+![Dashboard Screenshot](./Screenshot-1.png)
 
-● Campaign rules are enforced automatically by smart contracts
-● Funds are released only when campaign goals are reached
-● Contributors can safely reclaim their funds if a campaign doesn’t succeed
-● All transactions are transparent and verifiable on the blockchain
-This ensures a trustworthy and efficient crowdfunding experience for both creators and contributors.
+## Key Features
+- **Create Campaigns:** Users can launch fundraising campaigns with a Title, Description, Image, Goal (in USDC), and Duration.
+- **ERC20 Donations:** Supports stablecoin contributions (simulated USDC) instead of volatile ETH.
+- **Real-Time Dashboard:** Track your active campaigns, total raised, and recent platform activity.
+- **Transparent History:** "My Donations" page tracks every contribution on the blockchain.
+- **Live Currency Rates:** Auto-converts USDC balances to NGN/USD using live CoinGecko APIs.
 
- 
+## Application Preview
+| Explore Page | Dashboard Page |
+|:---:|:---:|
+| ![Explore](./Screenshot-2.png) | ![Details](./Screenshot-3.png) |
 
- 
+## Tech Stack
+- **Frontend:** React, Vite, Tailwind CSS, Lucide Icons
+- **Blockchain Interaction:** Ethers.js v6
+- **Smart Contracts:** Solidity (Hardhat Environment)
+- **Token Standard:** ERC20 (MockUSDC for testing)
 
-Core Features
-● Create a fundraising campaign
-● Set funding goal (in ERC20 tokens) and deadline
-● Contribute ERC20 tokens to project
-● Track total amount raised
-● Creator withdraws funds only if goal is met
-● Automatic refunds if campaign fails
-● Display all active and completed campaigns
-● Contributor dashboard to track contributions
-Smart Contract (Solidity)
-The smart contract is at the core of FundWithWID and handles all the rules and logic for crowdfunding.
+---
 
-Key Components:
+## How to Run Locally
 
-● A Campaign struct to store campaign details
-● Mappings to track contributions from each user
-● Deadline checks using block.timestamp to enforce campaign timelines
-● Events to log important actions such as campaign creation, contributions, withdrawals, and refunds
-Main Functions:
+Follow these steps to set up the project on your machine.
 
-● createCampaign() – allows users to start a new campaign
-● contribute() – lets contributors fund a campaign
-● withdraw() – enables the creator to withdraw funds once the goal is met
-● refund() – allows contributors to reclaim their tokens if a campaign fails
-Frontend
-The frontend provides a user-friendly interface for interacting with the platform:
+### 1. Prerequisites
+- Node.js (v18+)
+- MetaMask Wallet Extension
 
-● A home page showing all campaigns
-● A campaign creation form
-● A contribution page
-● Progress bar (% funded so far)
-● A dashboard for contribution history
-Built With
-FundWithWID was built using the following technologies:
+### 2. Clone the Repository
+```bash
+git clone https://github.com/rayeberechi/funditwid-crowdfund-dapp.git
+cd funditwid-crowdfund-dapp
+```
 
-● Solidity – for writing the smart contracts
-● Hardhat – for compiling, testing, and deploying smart contracts
-● React / Next.js – for building the frontend interface
-● Ethers.js – to connect the frontend with the blockchain
-● ERC20 Tokens – for handling contributions securely
-Workflow
-Planning & Setup
-The team discussed what the platform should include and agreed on roles for the contract, frontend, and documentation.
+### 3. Setup the Backend (Blockchain)
+* Open a terminal and navigate to the backend folder:
 
-Smart Contract Development
-We implemented the core campaign logic, including creation, contributions, withdrawals, and refunds, and added events and basic safety checks.
-Testing was done using Hardhat.
+```Bash
+cd backend
+npm install
+```
+* Start the Local Blockchain:
 
-Frontend Development
-The frontend team built the main pages, added MetaMask connection, and set up the interaction between the UI and the deployed contract.
-Components like the progress bar and dashboard were added afterward.
+```Bash
+npx hardhat node
+```
+_Keep this terminal running! It gives you 20 test accounts with fake ETH._
 
-Integration
-Once both parts were ready, we connected the contract address to the frontend and tested the entire flow:
-create → contribute → withdraw&refund.
+* Deploy Smart Contracts: Open a second terminal inside backend:
 
-Review & Improvements
-We made UI adjustments, fixed bugs, and refined the user experience after testing as a group.
+```Bash
+npx hardhat run scripts/deploy.js --network localhost
+```
+_This will generate the contract-address.json and ABIs needed for the frontend._
 
-Documentation & Presentation
-We documented how the project works and prepared the slides for the final presentation.
+### 4. Setup the Frontend
+* Open a third terminal and navigate to the frontend folder:
 
-Deployment
-The smart contract was deployed to a testnet, and the frontend was deployed using Vercel.
+```Bash
+cd ../frontend
+npm install
+npm run dev
+```
+_Open the localhost link (usually http://localhost:5173) in your browser._
 
- 
+### 5. Connect MetaMask
+* Open MetaMask and switch network to Localhost 8545.
+- Chain ID: 31337
+- Currency Symbol: ETH
 
-Team
-● Smart Contract: Defi Nurse
-● Frontend: Jemmy & Faithy
-● Documentation: Jumoke
+* Import an Account from the npx hardhat node terminal (use the Private Key of Account #0).
+
+## Smart Contract Details
+* **Crowdfunding.sol:** Handles campaign creation, donations, and withdrawals.
+
+* **MockToken.sol:** A standard ERC20 token minted to the deployer to simulate USDC.
+
+## To Contribute
+1. Fork the repo
+
+2. Create your feature branch (git checkout -b feature/AmazingFeature)
+
+3. Commit your changes (git commit -m 'Add some AmazingFeature')
+
+4. Push to the branch (git push origin feature/AmazingFeature)
+
+5. Open a Pull Request
+
+## Team 
+* Smart Contract: Defi Nurse 
+* Frontend: Jemmy & Faithy 
+* Integration: Faithy
+* Documentation: Jumoke
+---
